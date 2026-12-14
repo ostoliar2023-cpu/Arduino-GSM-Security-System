@@ -1,0 +1,42 @@
+
+{
+  "version": 1,
+  "author": "Oleh Stoliar MT-41",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-arduino-uno", "id": "uno", "top": 0, "left": 0, "attrs": {} },
+    { "type": "chip-sim800", "id": "gsm1", "top": -105, "left": 82, "attrs": {} },
+    { "type": "wokwi-pir-motion-sensor", "id": "pir", "top": -190, "left": -120, "attrs": {} },
+    { "type": "wokwi-hc-sr04", "id": "sonar", "top": -200, "left": 250, "attrs": {} },
+    { "type": "wokwi-led", "id": "green", "top": 30, "left": 370, "attrs": { "color": "green" } },
+    { "type": "wokwi-led", "id": "red", "top": 30, "left": 440, "attrs": { "color": "red" } },
+    { "type": "wokwi-resistor", "id": "r1", "top": 100, "left": 350, "attrs": { "value": "220" } },
+    { "type": "wokwi-resistor", "id": "r2", "top": 140, "left": 420, "attrs": { "value": "220" } },
+    { "type": "wokwi-buzzer", "id": "buzzer", "top": 200, "left": 370, "attrs": {} }
+  ],
+  "connections": [
+    [ "gsm1:TX", "uno:7", "yellow", [] ],
+    [ "gsm1:RX", "uno:8", "white", [] ],
+
+    [ "pir:VCC", "uno:5V", "red", [] ],
+    [ "pir:GND", "uno:GND.1", "black", [] ],
+    [ "pir:OUT", "uno:2", "green", [] ],
+
+    [ "sonar:VCC", "uno:5V", "red", [] ],
+    [ "sonar:GND", "uno:GND.1", "black", [] ],
+    [ "sonar:TRIG", "uno:3", "orange", [] ],
+    [ "sonar:ECHO", "uno:4", "blue", [] ],
+
+    [ "uno:5", "r1:1", "green", [] ],
+    [ "r1:2", "green:A", "green", [] ],
+    [ "green:C", "uno:GND.2", "black", [] ],
+
+    [ "uno:6", "r2:1", "red", [] ],
+    [ "r2:2", "red:A", "red", [] ],
+    [ "red:C", "uno:GND.2", "black", [] ],
+
+    [ "uno:9", "buzzer:2", "purple", [] ],
+    [ "buzzer:1", "uno:GND.3", "black", [] ]
+  ],
+  "dependencies": {}
+}

@@ -1,0 +1,6 @@
+{
+  "name": "SIM800 Emulator",
+  "author": "student",
+  "pins": ["TX", "RX"],
+  "controls": []
+}
